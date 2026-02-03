@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Governance & ROI Intelligence Platform</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/recharts@2.5.0/dist/Recharts.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@200;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-dark: #0A0E27;
+      --primary-blue: #1E3A8A;
+      --accent-cyan: #06B6D4;
+      --accent-amber: #F59E0B;
+      --success-green: #10B981;
+      --danger-red: #EF4444;
+      --neutral-100: #F8FAFC;
+      --neutral-200: #E2E8F0;
+      --neutral-700: #334155;
+      --neutral-800: #1E293B;
+      --neutral-900: #0F172A;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: linear-gradient(135deg, #0A0E27 0%, #1E293B 100%);
+      color: var(--neutral-100);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 20s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 3rem;
+      animation: slideDown 0.8s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--primary-blue));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.5rem;
+      box-shadow: 0 8px 32px rgba(6, 182, 212, 0.3);
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--neutral-200);
+      font-weight: 400;
+      margin-left: 62px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      animation: fadeIn 1s ease-out 0.2s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .tab {
+      padding: 0.75rem 1.5rem;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      border-radius: 12px;
+      color: var(--neutral-200);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-size: 0.95rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .tab:hover {
+      background: rgba(30, 58, 138, 0.4);
+      border-color: rgba(6, 182, 212, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--primary-blue));
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 8px 32px rgba(6, 182, 212, 0.4);
+    }
+
+    /* Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Cards */
+    .card {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(6, 182, 212, 0.15);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(20px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease-out both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.3s; }
+    .card:nth-child(4) { animation-delay: 0.4s; }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-cyan), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(6, 182, 212, 0.4);
+      box-shadow: 0 20px 60px rgba(6, 182, 212, 0.2);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--neutral-200);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-success {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--success-green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-warning {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-danger {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--danger-red);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .metric-value {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #FFFFFF, var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .metric-label {
+      font-size: 0.95rem;
+      color: var(--neutral-200);
+      font-weight: 400;
+    }
+
+    .metric-change {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .change-positive {
+      color: var(--success-green);
+    }
+
+    .change-negative {
+      color: var(--danger-red);
+    }
+
+    /* Chart Container */
+    .chart-container {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 1.5rem;
+      border: 1px solid rgba(6, 182, 212, 0.1);
+    }
+
+    /* Model Cards */
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .model-card {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(6, 182, 212, 0.15);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(20px);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .model-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(6, 182, 212, 0.4);
+      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.15);
+    }
+
+    .model-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--neutral-100);
+    }
+
+    .model-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: var(--neutral-200);
+    }
+
+    .model-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(6, 182, 212, 0.1);
+    }
+
+    .model-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .model-metric-label {
+      font-size: 0.75rem;
+      color: var(--neutral-200);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .model-metric-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--neutral-100);
+    }
+
+    /* Decision Log */
+    .decision-log {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(6, 182, 212, 0.15);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(20px);
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .decision-item {
+      background: rgba(15, 23, 42, 0.6);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .decision-item:hover {
+      background: rgba(15, 23, 42, 0.9);
+      border-left-color: var(--accent-amber);
+    }
+
+    .decision-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .decision-id {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--accent-cyan);
+    }
+
+    .decision-timestamp {
+      font-size: 0.85rem;
+      color: var(--neutral-200);
+    }
+
+    .decision-explanation {
+      background: rgba(6, 182, 212, 0.05);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      border: 1px solid rgba(6, 182, 212, 0.1);
+    }
+
+    .feature-importance {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .feature-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .feature-name {
+      min-width: 120px;
+      font-size: 0.85rem;
+      color: var(--neutral-200);
+    }
+
+    .feature-bar-container {
+      flex: 1;
+      height: 24px;
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .feature-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--primary-blue));
+      border-radius: 12px;
+      transition: width 0.6s ease;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 0.5rem;
+    }
+
+    .feature-value {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    /* Compliance Section */
+    .compliance-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .compliance-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.4);
+      border-radius: 12px;
+      border: 1px solid rgba(6, 182, 212, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .compliance-item:hover {
+      background: rgba(15, 23, 42, 0.7);
+      border-color: rgba(6, 182, 212, 0.3);
+    }
+
+    .compliance-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .icon-success {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--success-green);
+    }
+
+    .icon-warning {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--accent-amber);
+    }
+
+    .compliance-content {
+      flex: 1;
+    }
+
+    .compliance-title {
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: var(--neutral-100);
+    }
+
+    .compliance-description {
+      font-size: 0.9rem;
+      color: var(--neutral-200);
+      line-height: 1.5;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(6, 182, 212, 0.5);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(6, 182, 212, 0.7);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .app-container {
+        padding: 1rem;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .subtitle {
+        font-size: 1rem;
+        margin-left: 0;
+        margin-top: 0.5rem;
+      }
+
+      .logo-section {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .metric-value {
+        font-size: 2rem;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Loading animation */
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .loading {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } = Recharts;
+
+    // Mock data
+    const roiData = [
+      { month: 'Jan', value: 125000, cost: 45000 },
+      { month: 'Feb', value: 185000, cost: 48000 },
+      { month: 'Mar', value: 245000, cost: 52000 },
+      { month: 'Apr', value: 320000, cost: 55000 },
+      { month: 'May', value: 410000, cost: 58000 },
+      { month: 'Jun', value: 520000, cost: 60000 },
+    ];
+
+    const modelData = [
+      {
+        id: 'fraud-detector-v3',
+        name: 'Fraud Detection Model v3',
+        type: 'Classification',
+        status: 'Active',
+        accuracy: 94.2,
+        roi: 285000,
+        decisions: 125400,
+        drift: 'Low'
+      },
+      {
+        id: 'credit-scorer-v2',
+        name: 'Credit Scoring Model v2',
+        type: 'Regression',
+        status: 'Active',
+        accuracy: 89.7,
+        roi: 195000,
+        decisions: 89200,
+        drift: 'Medium'
+      },
+      {
+        id: 'customer-churn-v1',
+        name: 'Customer Churn Predictor v1',
+        type: 'Classification',
+        status: 'Monitoring',
+        accuracy: 86.3,
+        roi: 142000,
+        decisions: 45600,
+        drift: 'Low'
+      },
+      {
+        id: 'pricing-optimizer-v4',
+        name: 'Dynamic Pricing Optimizer v4',
+        type: 'Optimization',
+        status: 'Active',
+        accuracy: 91.8,
+        roi: 378000,
+        decisions: 234500,
+        drift: 'Low'
+      }
+    ];
+
+    const decisionLogs = [
+      {
+        id: 'DEC-2026-001245',
+        model: 'Fraud Detection Model v3',
+        timestamp: '2026-02-03 14:32:15',
+        decision: 'Flagged as High Risk',
+        confidence: 0.94,
+        explanation: 'Transaction flagged due to unusual spending pattern, geographic location mismatch, and velocity anomaly. Amount exceeds typical range by 340%.',
+        features: [
+          { name: 'Transaction Amount', importance: 0.42 },
+          { name: 'Location Variance', importance: 0.31 },
+          { name: 'Time Pattern', importance: 0.18 },
+          { name: 'Merchant Category', importance: 0.09 }
+        ]
+      },
+      {
+        id: 'DEC-2026-001244',
+        model: 'Credit Scoring Model v2',
+        timestamp: '2026-02-03 14:28:42',
+        decision: 'Approved - Tier 2',
+        confidence: 0.87,
+        explanation: 'Credit application approved based on strong payment history, stable income verification, and acceptable debt-to-income ratio. Tier 2 interest rate assigned.',
+        features: [
+          { name: 'Payment History', importance: 0.38 },
+          { name: 'Income Stability', importance: 0.29 },
+          { name: 'Debt Ratio', importance: 0.21 },
+          { name: 'Credit Utilization', importance: 0.12 }
+        ]
+      },
+      {
+        id: 'DEC-2026-001243',
+        model: 'Customer Churn Predictor v1',
+        timestamp: '2026-02-03 14:15:08',
+        decision: 'High Churn Risk',
+        confidence: 0.81,
+        explanation: 'Customer showing elevated churn risk signals: decreased engagement, support ticket escalation, and competitor research activity detected.',
+        features: [
+          { name: 'Engagement Score', importance: 0.45 },
+          { name: 'Support Tickets', importance: 0.28 },
+          { name: 'Product Usage', importance: 0.17 },
+          { name: 'Competitor Research', importance: 0.10 }
+        ]
+      }
+    ];
+
+    const complianceItems = [
+      {
+        title: 'EU AI Act Compliance',
+        status: 'compliant',
+        description: 'All high-risk AI systems have required documentation, transparency measures, and human oversight protocols in place.'
+      },
+      {
+        title: 'DORA Operational Resilience',
+        status: 'compliant',
+        description: 'ICT risk management framework operational. Incident response tested. Third-party monitoring active.'
+      },
+      {
+        title: 'Model Bias Monitoring',
+        status: 'warning',
+        description: 'Credit Scoring Model v2 shows 2.3% disparity across protected groups. Investigation scheduled for Feb 5.'
+      },
+      {
+        title: 'Data Protection & Privacy',
+        status: 'compliant',
+        description: 'GDPR compliance maintained. Data minimization practices active. Regular privacy impact assessments completed.'
+      },
+      {
+        title: 'Audit Trail Integrity',
+        status: 'compliant',
+        description: 'Cryptographic verification active. All decision logs tamper-proof. Blockchain anchoring operational.'
+      }
+    ];
+
+    // Dashboard Component
+    function Dashboard() {
+      const [activeTab, setActiveTab] = useState('overview');
+      const [selectedModel, setSelectedModel] = useState(null);
+
+      return (
+        <div className="app-container">
+          <header>
+            <div className="logo-section">
+              <div className="logo-icon">AI</div>
+              <h1>AI Governance Intelligence</h1>
+            </div>
+            <div className="subtitle">
+              Real-time ROI tracking, explainability, and compliance automation
+            </div>
+          </header>
+
+          <nav className="nav-tabs">
+            <button 
+              className={`tab ${activeTab === 'overview' ? 'active' : ''}`}
+              onClick={() => setActiveTab('overview')}
+            >
+              Overview
+            </button>
+            <button 
+              className={`tab ${activeTab === 'models' ? 'active' : ''}`}
+              onClick={() => setActiveTab('models')}
+            >
+              Model Registry
+            </button>
+            <button 
+              className={`tab ${activeTab === 'decisions' ? 'active' : ''}`}
+              onClick={() => setActiveTab('decisions')}
+            >
+              Decision Logs
+            </button>
+            <button 
+              className={`tab ${activeTab === 'compliance' ? 'active' : ''}`}
+              onClick={() => setActiveTab('compliance')}
+            >
+              Compliance
+            </button>
+          </nav>
+
+          {activeTab === 'overview' && <OverviewTab />}
+          {activeTab === 'models' && <ModelsTab />}
+          {activeTab === 'decisions' && <DecisionsTab />}
+          {activeTab === 'compliance' && <ComplianceTab />}
+        </div>
+      );
+    }
+
+    // Overview Tab
+    function OverviewTab() {
+      return (
+        <>
+          <div className="dashboard-grid">
+            <div className="card">
+              <div className="card-header">
+                <span className="card-title">Total ROI</span>
+                <span className="card-badge badge-success">+42%</span>
+              </div>
+              <div className="metric-value">$1.24M</div>
+              <div className="metric-label">Cumulative value generated</div>
+              <div className="metric-change change-positive">
+                ↑ $285K increase from last month
+              </div>
+            </div>
+
+            <div className="card">
+              <div className="card-header">
+                <span className="card-title">Active Models</span>
+                <span className="card-badge badge-success">Healthy</span>
+              </div>
+              <div className="metric-value">24</div>
+              <div className="metric-label">Models in production</div>
+              <div className="metric-change change-positive">
+                ↑ 3 new deployments this week
+              </div>
+            </div>
+
+            <div className="card">
+              <div className="card-header">
+                <span className="card-title">Decisions/Day</span>
+                <span className="card-badge badge-success">Optimal</span>
+              </div>
+              <div className="metric-value">894K</div>
+              <div className="metric-label">AI decisions logged today</div>
+              <div className="metric-change change-positive">
+                ↑ 12% increase from yesterday
+              </div>
+            </div>
+
+            <div className="card">
+              <div className="card-header">
+                <span className="card-title">Compliance Score</span>
+                <span className="card-badge badge-warning">1 Alert</span>
+              </div>
+              <div className="metric-value">98.7%</div>
+              <div className="metric-label">Regulatory compliance rating</div>
+              <div className="metric-change change-positive">
+                1 item requires attention
+              </div>
+            </div>
+          </div>
+
+          <div className="card" style={{ animationDelay: '0.5s' }}>
+            <div className="card-header">
+              <span className="card-title">ROI Trajectory</span>
+              <span style={{ fontSize: '0.9rem', color: 'var(--neutral-200)' }}>
+                Last 6 months
+              </span>
+            </div>
+            <div className="chart-container">
+              <ResponsiveContainer width="100%" height={300}>
+                <LineChart data={roiData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(6, 182, 212, 0.1)" />
+                  <XAxis dataKey="month" stroke="var(--neutral-200)" />
+                  <YAxis stroke="var(--neutral-200)" />
+                  <Tooltip 
+                    contentStyle={{
+                      backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                      border: '1px solid rgba(6, 182, 212, 0.3)',
+                      borderRadius: '12px',
+                      color: 'var(--neutral-100)'
+                    }}
+                  />
+                  <Legend />
+                  <Line 
+                    type="monotone" 
+                    dataKey="value" 
+                    stroke="var(--accent-cyan)" 
+                    strokeWidth={3}
+                    name="ROI Value ($)"
+                    dot={{ fill: 'var(--accent-cyan)', r: 5 }}
+                  />
+                  <Line 
+                    type="monotone" 
+                    dataKey="cost" 
+                    stroke="var(--accent-amber)" 
+                    strokeWidth={3}
+                    name="Operating Cost ($)"
+                    dot={{ fill: 'var(--accent-amber)', r: 5 }}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </>
+      );
+    }
+
+    // Models Tab
+    function ModelsTab() {
+      return (
+        <div className="models-grid">
+          {modelData.map((model, index) => (
+            <div 
+              key={model.id} 
+              className="model-card"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <div className="model-name">{model.name}</div>
+              <div className="model-meta">
+                <span>{model.type}</span>
+                <span className={`card-badge ${
+                  model.status === 'Active' ? 'badge-success' : 'badge-warning'
+                }`}>
+                  {model.status}
+                </span>
+              </div>
+              <div className="model-metrics">
+                <div className="model-metric">
+                  <span className="model-metric-label">Accuracy</span>
+                  <span className="model-metric-value">{model.accuracy}%</span>
+                </div>
+                <div className="model-metric">
+                  <span className="model-metric-label">ROI</span>
+                  <span className="model-metric-value">${(model.roi / 1000).toFixed(0)}K</span>
+                </div>
+                <div className="model-metric">
+                  <span className="model-metric-label">Decisions</span>
+                  <span className="model-metric-value">{(model.decisions / 1000).toFixed(1)}K</span>
+                </div>
+                <div className="model-metric">
+                  <span className="model-metric-label">Drift</span>
+                  <span className={`model-metric-value ${
+                    model.drift === 'Low' ? 'change-positive' : 'change-negative'
+                  }`}>
+                    {model.drift}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    // Decisions Tab
+    function DecisionsTab() {
+      return (
+        <div className="decision-log">
+          <div style={{ marginBottom: '2rem' }}>
+            <h2 style={{ 
+              fontFamily: "'DM Serif Display', serif", 
+              fontSize: '1.8rem',
+              marginBottom: '0.5rem'
+            }}>
+              Explainable Decision Audit Trail
+            </h2>
+            <p style={{ color: 'var(--neutral-200)', fontSize: '1rem' }}>
+              Real-time decision logs with complete explainability and feature attribution
+            </p>
+          </div>
+
+          {decisionLogs.map((decision, index) => (
+            <div key={decision.id} className="decision-item" style={{ animationDelay: `${index * 0.15}s` }}>
+              <div className="decision-header">
+                <span className="decision-id">{decision.id}</span>
+                <span className="decision-timestamp">{decision.timestamp}</span>
+              </div>
+              
+              <div style={{ marginBottom: '1rem' }}>
+                <div style={{ 
+                  display: 'flex', 
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginBottom: '0.5rem'
+                }}>
+                  <span style={{ 
+                    fontSize: '0.85rem', 
+                    color: 'var(--neutral-200)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.05em'
+                  }}>
+                    {decision.model}
+                  </span>
+                  <span className="card-badge badge-success">
+                    {(decision.confidence * 100).toFixed(1)}% Confidence
+                  </span>
+                </div>
+                <div style={{ 
+                  fontSize: '1.1rem', 
+                  fontWeight: '700',
+                  color: 'var(--accent-cyan)'
+                }}>
+                  Decision: {decision.decision}
+                </div>
+              </div>
+
+              <div className="decision-explanation">
+                <strong style={{ color: 'var(--neutral-100)' }}>Explanation:</strong>
+                <br />
+                {decision.explanation}
+              </div>
+
+              <div className="feature-importance">
+                <strong style={{ 
+                  fontSize: '0.85rem',
+                  color: 'var(--neutral-200)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.05em',
+                  marginTop: '1rem',
+                  display: 'block'
+                }}>
+                  Feature Importance
+                </strong>
+                {decision.features.map((feature, idx) => (
+                  <div key={idx} className="feature-bar">
+                    <span className="feature-name">{feature.name}</span>
+                    <div className="feature-bar-container">
+                      <div 
+                        className="feature-bar-fill" 
+                        style={{ width: `${feature.importance * 100}%` }}
+                      >
+                        <span className="feature-value">
+                          {(feature.importance * 100).toFixed(1)}%
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    // Compliance Tab
+    function ComplianceTab() {
+      return (
+        <>
+          <div className="card" style={{ marginBottom: '2rem' }}>
+            <h2 style={{ 
+              fontFamily: "'DM Serif Display', serif", 
+              fontSize: '1.8rem',
+              marginBottom: '1rem'
+            }}>
+              Regulatory Compliance Dashboard
+            </h2>
+            <p style={{ 
+              color: 'var(--neutral-200)', 
+              fontSize: '1rem',
+              marginBottom: '2rem'
+            }}>
+              Automated compliance monitoring across EU AI Act, DORA, and global frameworks
+            </p>
+
+            <div className="compliance-checklist">
+              {complianceItems.map((item, index) => (
+                <div key={index} className="compliance-item" style={{ animationDelay: `${index * 0.1}s` }}>
+                  <div className={`compliance-icon ${
+                    item.status === 'compliant' ? 'icon-success' : 'icon-warning'
+                  }`}>
+                    {item.status === 'compliant' ? '✓' : '⚠'}
+                  </div>
+                  <div className="compliance-content">
+                    <div className="compliance-title">{item.title}</div>
+                    <div className="compliance-description">{item.description}</div>
+                  </div>
+                  <span className={`card-badge ${
+                    item.status === 'compliant' ? 'badge-success' : 'badge-warning'
+                  }`}>
+                    {item.status === 'compliant' ? 'Compliant' : 'Action Required'}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="dashboard-grid">
+            <div className="card">
+              <div className="card-header">
+                <span className="card-title">Audit Readiness</span>
+                <span className="card-badge badge-success">Excellent</span>
+              </div>
+              <div className="metric-value">96%</div>
+              <div className="metric-label">Documentation completeness</div>
+            </div>
+
+            <div className="card">
+              <div className="card-header">
+                <span className="card-title">Decision Logs</span>
+                <span className="card-badge badge-success">Verified</span>
+              </div>
+              <div className="metric-value">12.4M</div>
+              <div className="metric-label">Tamper-proof audit trail entries</div>
+            </div>
+
+            <div className="card">
+              <div className="card-header">
+                <span className="card-title">Risk Assessment</span>
+                <span className="card-badge badge-success">Low</span>
+              </div>
+              <div className="metric-value">2.3</div>
+              <div className="metric-label">Overall risk score (0-10 scale)</div>
+            </div>
+          </div>
+        </>
+      );
+    }
+
+    // Render App
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<Dashboard />);
+  </script>
+</body>
+</html>
